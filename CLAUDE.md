@@ -41,21 +41,29 @@ Spec complète dans `docs/cooklang-spec.md` et `docs/cooklang-ecosystem.md`.
 
 ## Balisage des ingrédients
 
-Ne marquer en `@` que les **composants réels de la recette**. Deux exclusions :
+Ne marquer en `@` que les **composants réels de la recette**. L'**aliment support**,
+la pièce sur laquelle la recette s'applique, n'en fait pas partie : dans un rub,
+une marinade ou une sauce, écrire « la viande » en texte brut, jamais
+`@viande{1%kg}`. Dès que la recette est référencée depuis une autre, l'aliment
+ressortirait en doublon dans la liste de courses du parent (`travers de porc 2 kg`
+**et** `viande 2 kg`). Le poids de référence se porte dans `description`, une
+note `>` et `servings`.
 
-- **L'aliment support**, la pièce sur laquelle la recette s'applique. Dans un rub,
-  une marinade ou une sauce, écrire « la viande » en texte brut, jamais
-  `@viande{1%kg}` : dès que la recette est référencée depuis une autre, l'aliment
-  ressort en doublon dans la liste de courses du parent (`travers de porc 2 kg`
-  **et** `viande 2 kg`). Le poids de référence se porte dans `description`, une
-  note `>` et `servings`.
-- **Les ingrédients conditionnels** : « 1 cs d'eau si trop épais », un jus de
-  cuisson « si disponible ». En texte brut, pour ne pas polluer la liste de courses.
+**Ingrédients optionnels ou conditionnels** (« 1 cs d'eau si trop épais », un jus
+de cuisson « si disponible », une garniture facultative) : les marquer `@?`.
 
-Il n'existe aucun moyen de masquer un ingrédient : les modificateurs
-`@-caché{}` et `@?optionnel{}` sont des extensions cooklang-rs **désactivées**
-dans ce build -- les caractères `-` et `?` ressortent littéralement dans la liste
-de courses. Ne pas les utiliser.
+```cooklang
+Ajouter un peu d'@?eau{1%cs} si la pâte est trop épaisse.
+```
+
+Depuis CookCLI 0.38, `@?` est reconnu : l'ingrédient apparaît dans la recette avec
+la mention « optional » (ingrédients et étapes), mais `cook shopping-list` le laisse
+de côté, sauf avec `--include-optional` (il sort alors sur une ligne
+`eau (optional)` séparée, sans fusionner avec la quantité requise). Une référence
+`@?./Recette{}` est traitée de la même façon.
+
+Le modificateur `@-caché{}`, lui, reste **non reconnu** : le `-` ressort
+littéralement dans le nom (`-sucre glace`). Ne pas l'utiliser.
 
 **Alternatives et substitutions** : les écrire dans la note de préparation, après
 les accolades, jamais dans le nom.
