@@ -62,8 +62,24 @@ de côté, sauf avec `--include-optional` (il sort alors sur une ligne
 `eau (optional)` séparée, sans fusionner avec la quantité requise). Une référence
 `@?./Recette{}` est traitée de la même façon.
 
-Le modificateur `@-caché{}`, lui, reste **non reconnu** : le `-` ressort
-littéralement dans le nom (`-sucre glace`). Ne pas l'utiliser.
+Les modificateurs `@-caché{}` et `&` (référence à un composant déjà cité,
+`#&casserole{}`) restent **non reconnus** : le `-` ou le `&` ressort littéralement
+dans le nom (`-sucre glace`, `&casserole`). Ne pas les utiliser.
+
+**Consommables** (papier absorbant, papier aluminium, film alimentaire) : en
+ustensile `#` ou en texte, jamais en `@` -- sinon ils ressortent dans la liste de
+courses, y compris celle des recettes qui référencent la recette.
+
+**Pas de plage de quantités** : `@amaretto{2-3%cs}` n'est pas mis à l'échelle
+(il reste à `2-3 cs` quand le reste de la recette est doublé). Écrire une valeur
+unique, celle à acheter, et porter la marge dans la note de préparation sans
+chiffre, puisque la note n'est pas mise à l'échelle non plus :
+`@amaretto{3%cs}(un peu moins selon le goût)`.
+
+**Ustensile réutilisé** : ne baliser en `#` que sa première mention, les suivantes
+en texte (« dans la poêle »). Chaque `#casserole{}` ajoute une ligne à la liste
+des ustensiles. Baliser deux fois seulement si deux exemplaires sont réellement
+nécessaires (deux saladiers en parallèle).
 
 **Alternatives et substitutions** : les écrire dans la note de préparation, après
 les accolades, jamais dans le nom.
